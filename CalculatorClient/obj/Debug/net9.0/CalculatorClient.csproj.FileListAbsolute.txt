@@ -22,3 +22,4 @@ E:\6 Semester\PDC\9\CalculatorClient\obj\Debug\net9.0\refint\CalculatorClient.dl
 E:\6 Semester\PDC\9\CalculatorClient\obj\Debug\net9.0\CalculatorClient.pdb
 E:\6 Semester\PDC\9\CalculatorClient\obj\Debug\net9.0\CalculatorClient.genruntimeconfig.cache
 E:\6 Semester\PDC\9\CalculatorClient\obj\Debug\net9.0\ref\CalculatorClient.dll
+E:\6 Semester\PDC\9\CalculatorClient\obj\Debug\net9.0\CalculatorClient.sourcelink.json

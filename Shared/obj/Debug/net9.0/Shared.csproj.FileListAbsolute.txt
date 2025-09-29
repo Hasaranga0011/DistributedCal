@@ -10,3 +10,4 @@ E:\6 Semester\PDC\9\Shared\obj\Debug\net9.0\Shared.dll
 E:\6 Semester\PDC\9\Shared\obj\Debug\net9.0\refint\Shared.dll
 E:\6 Semester\PDC\9\Shared\obj\Debug\net9.0\Shared.pdb
 E:\6 Semester\PDC\9\Shared\obj\Debug\net9.0\ref\Shared.dll
+E:\6 Semester\PDC\9\Shared\obj\Debug\net9.0\Shared.sourcelink.json

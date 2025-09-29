@@ -37,3 +37,4 @@ E:\6 Semester\PDC\9\CalculatorServer\obj\Debug\net9.0\refint\CalculatorServer.dl
 E:\6 Semester\PDC\9\CalculatorServer\obj\Debug\net9.0\CalculatorServer.pdb
 E:\6 Semester\PDC\9\CalculatorServer\obj\Debug\net9.0\CalculatorServer.genruntimeconfig.cache
 E:\6 Semester\PDC\9\CalculatorServer\obj\Debug\net9.0\ref\CalculatorServer.dll
+E:\6 Semester\PDC\9\CalculatorServer\obj\Debug\net9.0\CalculatorServer.sourcelink.json

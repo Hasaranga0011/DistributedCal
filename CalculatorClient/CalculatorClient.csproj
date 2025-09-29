@@ -4,8 +4,8 @@
     <ProjectReference Include="..\Shared\Shared.csproj" />
   </ItemGroup>
   <ItemGroup>
-     <Protobuf Include="..\\CalculatorServer\\Protos\\calculator.proto" GrpcServices="Client" />
-   </ItemGroup>
+     <Protobuf Include="..\CalculatorServer\Protos\calculator.proto" GrpcServices="Client" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Google.Protobuf" Version="3.32.1" />
