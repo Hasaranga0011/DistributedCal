@@ -1,0 +1,179 @@
+﻿using Shared;
+using DistCalc.Protos;
+using Grpc.Net.Client;
+
+namespace CalculatorClient
+{
+    /// <summary>
+    /// Detailed Vector Clock Demo with Table Format Output
+    /// Shows complete before/after states like theoretical examples
+    /// </summary>
+    public class VectorClockTableDemo
+    {
+        private readonly Calculator.CalculatorClient _client;
+        private readonly VectorClock _vectorClock;
+        private int _stepCounter = 0;
+
+        public VectorClockTableDemo(Calculator.CalculatorClient client, VectorClock vectorClock)
+        {
+            _client = client;
+            _vectorClock = vectorClock;
+        }
+
+        public async Task RunDemo()
+        {
+            Console.WriteLine("\n????????????????????????????????????????????????????????????????");
+            Console.WriteLine("?        Vector Clock Evolution Demo (Table Format)           ?");
+            Console.WriteLine("????????????????????????????????????????????????????????????????\n");
+
+            while (true)
+            {
+                Console.Write("\nEnter number (or blank to exit): ");
+                var text = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(text)) break;
+
+                if (!double.TryParse(text, out double num)) continue;
+
+                Console.Write("Operation (square/cube/multiply): ");
+                var op = Console.ReadLine()?.Trim().ToLower() ?? "square";
+
+                double secondNum = 0;
+                if (op == "multiply")
+                {
+                    Console.Write("Second number: ");
+                    if (!double.TryParse(Console.ReadLine(), out secondNum)) continue;
+                }
+
+                _stepCounter = 0;
+                await ExecuteOperationWithTable(op, num, secondNum);
+            }
+        }
+
+        private async Task ExecuteOperationWithTable(string operation, double num, double secondNum)
+        {
+            Console.WriteLine("\n????????????????????????????????????????????????????????????????????????????????");
+            Console.WriteLine("? Step   | Process      | Event                     | Before        | After     ?");
+            Console.WriteLine("????????????????????????????????????????????????????????????????????????????????");
+
+            // STEP 1: Client Local Event (Tick)
+            var beforeTick = _vectorClock.ToString();
+            PrintTableRow(++_stepCounter, "Client", "Local event (Tick)", beforeTick, "");
+            
+            _vectorClock.Tick();
+            var afterTick = _vectorClock.ToString();
+            UpdateLastRow(afterTick);
+
+            // STEP 2: Client Sends Message
+            var beforeSend = _vectorClock.ToString();
+            PrintTableRow(++_stepCounter, "Client", $"Send {operation} request", beforeSend, $"{beforeSend} (attached)");
+
+            // Prepare request
+            CalculationResponse? response = null;
+            var clockBeforeRequest = _vectorClock.Clone();
+
+            // STEP 3: Server Receives and Processes
+            Console.WriteLine("?        |              |                           |               |              ?");
+            PrintTableRow(++_stepCounter, "Server", "Receive request", "[Server state]", "Merge + Tick");
+            PrintTableRow("       ", "Server", "Process operation", "", "");
+
+            try
+            {
+                // Send request
+                if (operation == "multiply")
+                {
+                    var req = new MultiplyRequest { A = num, B = secondNum };
+                    foreach (var kv in _vectorClock.ToDictionary())
+                        req.VectorClock.Add(kv.Key, kv.Value);
+                    response = await _client.SlowMultiplyAsync(req);
+                }
+                else
+                {
+                    var req = new CalculationRequest { Number = num };
+                    foreach (var kv in _vectorClock.ToDictionary())
+                        req.VectorClock.Add(kv.Key, kv.Value);
+                    response = operation == "cube" 
+                        ? await _client.CubeAsync(req) 
+                        : await _client.SquareAsync(req);
+                }
+
+                var serverClock = string.Join(", ", response.VectorClock.Select(kv => $"{kv.Key}:{kv.Value}"));
+                UpdateLastRow($"[{serverClock}]");
+
+                // STEP 4: Client Receives and Merges
+                Console.WriteLine("?        |              |                           |               |              ?");
+                var beforeMerge = _vectorClock.ToString();
+                PrintTableRow(++_stepCounter, "Client", "Receive response", beforeMerge, "");
+                PrintTableRow("       ", "Client", "Merge server clock", "", "");
+
+                // Show merge operation
+                var clientClockStr = _vectorClock.ToString();
+                var mergeExplanation = $"max({clientClockStr}, [{serverClock}])";
+                PrintTableRow("       ", "  ?", mergeExplanation, "", "");
+
+                _vectorClock.Merge(response.VectorClock);
+                var afterMerge = _vectorClock.ToString();
+                UpdateLastRow(afterMerge);
+
+                Console.WriteLine("????????????????????????????????????????????????????????????????????????????????");
+
+                // Result
+                if (response.IsSuccess)
+                {
+                    Console.WriteLine($"? Result: {response.Result}");
+                    Console.WriteLine($"? Final Client Clock: {_vectorClock}\n");
+                }
+                else
+                {
+                    Console.WriteLine($"? Operation Failed: {response.ErrorMessage}");
+                    Console.WriteLine($"? Clock Rolled Back to: {clockBeforeRequest}\n");
+                    _vectorClock.Rollback(clockBeforeRequest);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("????????????????????????????????????????????????????????????????????????????????");
+                Console.WriteLine($"? Error: {ex.Message}\n");
+            }
+        }
+
+        private void PrintTableRow(object step, string process, string eventDesc, string before, string after)
+        {
+            // Format: "? {step,-6} | {process,-12} | {event,-25} | {before,-13} | {after,-12} ?"
+            var stepStr = step.ToString() ?? "";
+            var line = $"? {stepStr,-6} | {process,-12} | {eventDesc,-25} | {before,-13} | {after,-12} ?";
+            Console.WriteLine(line);
+        }
+
+        private void UpdateLastRow(string after)
+        {
+            // Move cursor up and update the last "After" column
+            Console.Write($"\r?        |              |                           |               | {after,-12} ?\n");
+        }
+
+        /// <summary>
+        /// Show detailed merge operation
+        /// </summary>
+        public static void DemonstrateVectorClockConcepts()
+        {
+            Console.WriteLine("\n??????????????????????????????????????????????????????????");
+            Console.WriteLine("?       Vector Clock Operations - Theoretical Demo      ?");
+            Console.WriteLine("??????????????????????????????????????????????????????????\n");
+
+            Console.WriteLine("1. TICK Operation (Local Event):");
+            Console.WriteLine("   Process increments its own counter");
+            Console.WriteLine("   Example: [P1:1, P2:0] ? Tick(P1) ? [P1:2, P2:0]\n");
+
+            Console.WriteLine("2. MERGE Operation (Receive Message):");
+            Console.WriteLine("   Take maximum of each component");
+            Console.WriteLine("   Example: max([P1:2, P2:0], [P1:1, P2:3]) = [P1:2, P2:3]\n");
+
+            Console.WriteLine("3. SEND Operation (Attach Clock):");
+            Console.WriteLine("   Tick first, then attach clock to message");
+            Console.WriteLine("   Example: [P1:1] ? Tick ? [P1:2] ? Send([P1:2])\n");
+
+            Console.WriteLine("4. ROLLBACK Operation (Error Recovery):");
+            Console.WriteLine("   Restore clock to previous state");
+            Console.WriteLine("   Example: [P1:5, P2:3] ? Rollback(before) ? [P1:4, P2:3]\n");
+        }
+    }
+}

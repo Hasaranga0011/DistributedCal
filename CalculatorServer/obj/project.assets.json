@@ -863,11 +863,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "E:\\6 Semester\\PDC\\9\\CalculatorServer\\CalculatorServer.csproj",
+      "projectUniqueName": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\CalculatorServer.csproj",
       "projectName": "CalculatorServer",
-      "projectPath": "E:\\6 Semester\\PDC\\9\\CalculatorServer\\CalculatorServer.csproj",
+      "projectPath": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\CalculatorServer.csproj",
       "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
-      "outputPath": "E:\\6 Semester\\PDC\\9\\CalculatorServer\\obj\\",
+      "outputPath": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -889,8 +889,8 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "E:\\6 Semester\\PDC\\9\\Shared\\Shared.csproj": {
-              "projectPath": "E:\\6 Semester\\PDC\\9\\Shared\\Shared.csproj"
+            "E:\\6 Semester\\PDC\\9.2\\9\\Shared\\Shared.csproj": {
+              "projectPath": "E:\\6 Semester\\PDC\\9.2\\9\\Shared\\Shared.csproj"
             }
           }
         }

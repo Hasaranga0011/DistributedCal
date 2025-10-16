@@ -51,6 +51,26 @@ namespace DistCalc.Protos {
     static readonly grpc::Marshaller<global::DistCalc.Protos.CalculationResponse> __Marshaller_CalculationResponse = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::DistCalc.Protos.CalculationResponse.Parser));
     [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
     static readonly grpc::Marshaller<global::DistCalc.Protos.MultiplyRequest> __Marshaller_MultiplyRequest = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::DistCalc.Protos.MultiplyRequest.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::DistCalc.Protos.TransactionRequest> __Marshaller_TransactionRequest = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::DistCalc.Protos.TransactionRequest.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::DistCalc.Protos.PrepareResponse> __Marshaller_PrepareResponse = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::DistCalc.Protos.PrepareResponse.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::DistCalc.Protos.CommitRequest> __Marshaller_CommitRequest = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::DistCalc.Protos.CommitRequest.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::DistCalc.Protos.CommitResponse> __Marshaller_CommitResponse = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::DistCalc.Protos.CommitResponse.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::DistCalc.Protos.AbortRequest> __Marshaller_AbortRequest = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::DistCalc.Protos.AbortRequest.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::DistCalc.Protos.AbortResponse> __Marshaller_AbortResponse = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::DistCalc.Protos.AbortResponse.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::DistCalc.Protos.GossipRequest> __Marshaller_GossipRequest = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::DistCalc.Protos.GossipRequest.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::DistCalc.Protos.GossipResponse> __Marshaller_GossipResponse = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::DistCalc.Protos.GossipResponse.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::DistCalc.Protos.HealthCheckRequest> __Marshaller_HealthCheckRequest = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::DistCalc.Protos.HealthCheckRequest.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::DistCalc.Protos.HealthCheckResponse> __Marshaller_HealthCheckResponse = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::DistCalc.Protos.HealthCheckResponse.Parser));
 
     [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
     static readonly grpc::Method<global::DistCalc.Protos.CalculationRequest, global::DistCalc.Protos.CalculationResponse> __Method_Square = new grpc::Method<global::DistCalc.Protos.CalculationRequest, global::DistCalc.Protos.CalculationResponse>(
@@ -75,6 +95,46 @@ namespace DistCalc.Protos {
         "SlowMultiply",
         __Marshaller_MultiplyRequest,
         __Marshaller_CalculationResponse);
+
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Method<global::DistCalc.Protos.TransactionRequest, global::DistCalc.Protos.PrepareResponse> __Method_Prepare = new grpc::Method<global::DistCalc.Protos.TransactionRequest, global::DistCalc.Protos.PrepareResponse>(
+        grpc::MethodType.Unary,
+        __ServiceName,
+        "Prepare",
+        __Marshaller_TransactionRequest,
+        __Marshaller_PrepareResponse);
+
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Method<global::DistCalc.Protos.CommitRequest, global::DistCalc.Protos.CommitResponse> __Method_Commit = new grpc::Method<global::DistCalc.Protos.CommitRequest, global::DistCalc.Protos.CommitResponse>(
+        grpc::MethodType.Unary,
+        __ServiceName,
+        "Commit",
+        __Marshaller_CommitRequest,
+        __Marshaller_CommitResponse);
+
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Method<global::DistCalc.Protos.AbortRequest, global::DistCalc.Protos.AbortResponse> __Method_Abort = new grpc::Method<global::DistCalc.Protos.AbortRequest, global::DistCalc.Protos.AbortResponse>(
+        grpc::MethodType.Unary,
+        __ServiceName,
+        "Abort",
+        __Marshaller_AbortRequest,
+        __Marshaller_AbortResponse);
+
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Method<global::DistCalc.Protos.GossipRequest, global::DistCalc.Protos.GossipResponse> __Method_GossipSync = new grpc::Method<global::DistCalc.Protos.GossipRequest, global::DistCalc.Protos.GossipResponse>(
+        grpc::MethodType.Unary,
+        __ServiceName,
+        "GossipSync",
+        __Marshaller_GossipRequest,
+        __Marshaller_GossipResponse);
+
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Method<global::DistCalc.Protos.HealthCheckRequest, global::DistCalc.Protos.HealthCheckResponse> __Method_HealthCheck = new grpc::Method<global::DistCalc.Protos.HealthCheckRequest, global::DistCalc.Protos.HealthCheckResponse>(
+        grpc::MethodType.Unary,
+        __ServiceName,
+        "HealthCheck",
+        __Marshaller_HealthCheckRequest,
+        __Marshaller_HealthCheckResponse);
 
     /// <summary>Service descriptor</summary>
     public static global::Google.Protobuf.Reflection.ServiceDescriptor Descriptor
@@ -104,6 +164,54 @@ namespace DistCalc.Protos {
         throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
       }
 
+      /// <summary>
+      /// Two-Phase Commit RPCs
+      /// </summary>
+      /// <param name="request">The request received from the client.</param>
+      /// <param name="context">The context of the server-side call handler being invoked.</param>
+      /// <returns>The response to send back to the client (wrapped by a task).</returns>
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual global::System.Threading.Tasks.Task<global::DistCalc.Protos.PrepareResponse> Prepare(global::DistCalc.Protos.TransactionRequest request, grpc::ServerCallContext context)
+      {
+        throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
+      }
+
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual global::System.Threading.Tasks.Task<global::DistCalc.Protos.CommitResponse> Commit(global::DistCalc.Protos.CommitRequest request, grpc::ServerCallContext context)
+      {
+        throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
+      }
+
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual global::System.Threading.Tasks.Task<global::DistCalc.Protos.AbortResponse> Abort(global::DistCalc.Protos.AbortRequest request, grpc::ServerCallContext context)
+      {
+        throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
+      }
+
+      /// <summary>
+      /// Gossip Protocol RPC
+      /// </summary>
+      /// <param name="request">The request received from the client.</param>
+      /// <param name="context">The context of the server-side call handler being invoked.</param>
+      /// <returns>The response to send back to the client (wrapped by a task).</returns>
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual global::System.Threading.Tasks.Task<global::DistCalc.Protos.GossipResponse> GossipSync(global::DistCalc.Protos.GossipRequest request, grpc::ServerCallContext context)
+      {
+        throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
+      }
+
+      /// <summary>
+      /// Load Balancing RPC
+      /// </summary>
+      /// <param name="request">The request received from the client.</param>
+      /// <param name="context">The context of the server-side call handler being invoked.</param>
+      /// <returns>The response to send back to the client (wrapped by a task).</returns>
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual global::System.Threading.Tasks.Task<global::DistCalc.Protos.HealthCheckResponse> HealthCheck(global::DistCalc.Protos.HealthCheckRequest request, grpc::ServerCallContext context)
+      {
+        throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
+      }
+
     }
 
     /// <summary>Creates service definition that can be registered with a server</summary>
@@ -114,7 +222,12 @@ namespace DistCalc.Protos {
       return grpc::ServerServiceDefinition.CreateBuilder()
           .AddMethod(__Method_Square, serviceImpl.Square)
           .AddMethod(__Method_Cube, serviceImpl.Cube)
-          .AddMethod(__Method_SlowMultiply, serviceImpl.SlowMultiply).Build();
+          .AddMethod(__Method_SlowMultiply, serviceImpl.SlowMultiply)
+          .AddMethod(__Method_Prepare, serviceImpl.Prepare)
+          .AddMethod(__Method_Commit, serviceImpl.Commit)
+          .AddMethod(__Method_Abort, serviceImpl.Abort)
+          .AddMethod(__Method_GossipSync, serviceImpl.GossipSync)
+          .AddMethod(__Method_HealthCheck, serviceImpl.HealthCheck).Build();
     }
 
     /// <summary>Register service method with a service binder with or without implementation. Useful when customizing the service binding logic.
@@ -127,6 +240,11 @@ namespace DistCalc.Protos {
       serviceBinder.AddMethod(__Method_Square, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::DistCalc.Protos.CalculationRequest, global::DistCalc.Protos.CalculationResponse>(serviceImpl.Square));
       serviceBinder.AddMethod(__Method_Cube, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::DistCalc.Protos.CalculationRequest, global::DistCalc.Protos.CalculationResponse>(serviceImpl.Cube));
       serviceBinder.AddMethod(__Method_SlowMultiply, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::DistCalc.Protos.MultiplyRequest, global::DistCalc.Protos.CalculationResponse>(serviceImpl.SlowMultiply));
+      serviceBinder.AddMethod(__Method_Prepare, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::DistCalc.Protos.TransactionRequest, global::DistCalc.Protos.PrepareResponse>(serviceImpl.Prepare));
+      serviceBinder.AddMethod(__Method_Commit, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::DistCalc.Protos.CommitRequest, global::DistCalc.Protos.CommitResponse>(serviceImpl.Commit));
+      serviceBinder.AddMethod(__Method_Abort, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::DistCalc.Protos.AbortRequest, global::DistCalc.Protos.AbortResponse>(serviceImpl.Abort));
+      serviceBinder.AddMethod(__Method_GossipSync, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::DistCalc.Protos.GossipRequest, global::DistCalc.Protos.GossipResponse>(serviceImpl.GossipSync));
+      serviceBinder.AddMethod(__Method_HealthCheck, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::DistCalc.Protos.HealthCheckRequest, global::DistCalc.Protos.HealthCheckResponse>(serviceImpl.HealthCheck));
     }
 
   }

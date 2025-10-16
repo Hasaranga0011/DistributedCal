@@ -1,0 +1,74 @@
+﻿using CalculatorServer.Services;
+using Shared;
+
+// Create three servers on different ports
+var tasks = new List<Task>();
+
+// Server 1 on port 5101
+tasks.Add(CreateServer("5101", "S1"));
+
+// Server 2 on port 5102  
+tasks.Add(CreateServer("5102", "S2"));
+
+// Server 3 on port 5103
+tasks.Add(CreateServer("5103", "S3"));
+
+Console.WriteLine("Starting three Calculator servers on ports 5101, 5102, and 5103...");
+Console.WriteLine("Features: Two-Phase Commit & Gossip Protocol enabled");
+await Task.WhenAll(tasks);
+
+static Task CreateServer(string port, string nodeId)
+{
+    return Task.Run(async () =>
+    {
+        var builder = WebApplication.CreateBuilder();
+        
+        // Configure URLs for this server instance
+        builder.WebHost.UseUrls($"http://localhost:{port}");
+        
+        // Register shared VectorClock with unique node ID
+        var vectorClock = new VectorClock(nodeId);
+        builder.Services.AddSingleton(vectorClock);
+        
+        // Add single client connection limiter
+        builder.Services.AddSingleton<ConnectionLimiter>();
+        
+        // Add Two-Phase Commit Transaction Manager
+        builder.Services.AddSingleton<TransactionManager>();
+        
+        // Add Gossip Service
+        var gossipService = new GossipService(vectorClock, nodeId);
+        builder.Services.AddSingleton(gossipService);
+        
+        // Add gRPC
+        builder.Services.AddGrpc();
+        
+        var app = builder.Build();
+        
+        // Register peer servers for gossiping
+        if (nodeId == "S1")
+        {
+            gossipService.RegisterServer("S2", "http://localhost:5102");
+            gossipService.RegisterServer("S3", "http://localhost:5103");
+        }
+        else if (nodeId == "S2")
+        {
+            gossipService.RegisterServer("S1", "http://localhost:5101");
+            gossipService.RegisterServer("S3", "http://localhost:5103");
+        }
+        else if (nodeId == "S3")
+        {
+            gossipService.RegisterServer("S1", "http://localhost:5101");
+            gossipService.RegisterServer("S2", "http://localhost:5102");
+        }
+        
+        // Start periodic gossiping
+        gossipService.StartGossiping();
+        
+        app.MapGrpcService<CalculatorService>();
+        app.MapGet("/", () => $"Calculator gRPC Server {nodeId} on port {port} - TwoPC & Gossip Enabled");
+        
+        Console.WriteLine($"Server {nodeId} started on port {port}");
+        await app.RunAsync();
+    });
+}

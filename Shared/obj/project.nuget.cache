@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "A/s3XLqY6UM=",
+  "dgSpecHash": "BJ9bIw8mwFg=",
   "success": true,
-  "projectFilePath": "E:\\6 Semester\\PDC\\9\\Shared\\Shared.csproj",
+  "projectFilePath": "E:\\6 Semester\\PDC\\9.2\\9\\Shared\\Shared.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\ASUS\\.nuget\\packages\\newtonsoft.json\\13.0.4\\newtonsoft.json.13.0.4.nupkg.sha512"
   ],

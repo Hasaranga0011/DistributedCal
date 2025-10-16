@@ -1,0 +1,166 @@
+﻿using DistCalc.Protos;
+using Grpc.Core;
+using Shared;
+
+namespace CalculatorServer.Services
+{
+    public class CalculatorService : Calculator.CalculatorBase
+    {
+        private readonly VectorClock _vectorClock;
+        private readonly ConnectionLimiter _connectionLimiter;
+        private readonly Random _rnd = new();
+
+        public CalculatorService(VectorClock vc, ConnectionLimiter connectionLimiter)
+        {
+            _vectorClock = vc;
+            _connectionLimiter = connectionLimiter;
+        }
+
+        private bool SimulateError(double number)
+        {
+            if (number < 0) return true;   // fail rule for negatives
+            return _rnd.Next(4) == 0;      // 25% random fail
+        }
+
+        private string GetClientId(ServerCallContext context)
+        {
+            // Generate a simple client ID based on the peer address
+            return context.Peer ?? "Unknown";
+        }
+
+        private async Task<CalculationResponse> CheckConnectionAndExecute<T>(
+            T request, 
+            ServerCallContext context, 
+            Func<T, Task<CalculationResponse>> operation) where T : class
+        {
+            var clientId = GetClientId(context);
+            
+            if (!_connectionLimiter.TryAcquireConnection(clientId))
+            {
+                return new CalculationResponse
+                {
+                    IsSuccess = false,
+                    ErrorMessage = $"Server busy. Only one client allowed. Current client: {_connectionLimiter.GetActiveClient()}",
+                    VectorClock = { _vectorClock.ToDictionary() }
+                };
+            }
+
+            try
+            {
+                _connectionLimiter.UpdateActivity(clientId);
+                return await operation(request);
+            }
+            catch (Exception ex)
+            {
+                return new CalculationResponse
+                {
+                    IsSuccess = false,
+                    ErrorMessage = $"Server error: {ex.Message}",
+                    VectorClock = { _vectorClock.ToDictionary() }
+                };
+            }
+        }
+
+        public override async Task<CalculationResponse> Square(CalculationRequest req, ServerCallContext context)
+        {
+            return await CheckConnectionAndExecute(req, context, async (request) =>
+            {
+                // 1. merge client clock
+                _vectorClock.Merge(request.VectorClock);
+
+                // 2. tick server's own event
+                _vectorClock.Tick();
+
+                // 3. snapshot
+                var before = _vectorClock.Clone();
+
+                // 4. delay 2–5 seconds
+                await Task.Delay(2000 + _rnd.Next(3000));
+
+                // 5. possible failure
+                if (SimulateError(request.Number))
+                {
+                    _vectorClock.Rollback(before);
+                    return new CalculationResponse
+                    {
+                        IsSuccess = false,
+                        ErrorMessage = "Operation failed (simulated).",
+                        VectorClock = { _vectorClock.ToDictionary() }
+                    };
+                }
+
+                // 6. compute
+                var res = request.Number * request.Number;
+
+                return new CalculationResponse
+                {
+                    Result = res,
+                    IsSuccess = true,
+                    VectorClock = { _vectorClock.ToDictionary() }
+                };
+            });
+        }
+
+        public override async Task<CalculationResponse> Cube(CalculationRequest req, ServerCallContext context)
+        {
+            return await CheckConnectionAndExecute(req, context, async (request) =>
+            {
+                _vectorClock.Merge(request.VectorClock);
+                _vectorClock.Tick();
+                var before = _vectorClock.Clone();
+
+                await Task.Delay(2000 + _rnd.Next(3000));
+
+                if (SimulateError(request.Number))
+                {
+                    _vectorClock.Rollback(before);
+                    return new CalculationResponse
+                    {
+                        IsSuccess = false,
+                        ErrorMessage = "Operation failed (simulated).",
+                        VectorClock = { _vectorClock.ToDictionary() }
+                    };
+                }
+
+                var res = request.Number * request.Number * request.Number;
+                return new CalculationResponse
+                {
+                    Result = res,
+                    IsSuccess = true,
+                    VectorClock = { _vectorClock.ToDictionary() }
+                };
+            });
+        }
+
+        public override async Task<CalculationResponse> SlowMultiply(MultiplyRequest req, ServerCallContext context)
+        {
+            return await CheckConnectionAndExecute(req, context, async (request) =>
+            {
+                _vectorClock.Merge(request.VectorClock);
+                _vectorClock.Tick();
+                var before = _vectorClock.Clone();
+
+                await Task.Delay(5000); // fixed 5s delay
+
+                if (SimulateError(request.A + request.B))
+                {
+                    _vectorClock.Rollback(before);
+                    return new CalculationResponse
+                    {
+                        IsSuccess = false,
+                        ErrorMessage = "Operation failed (simulated).",
+                        VectorClock = { _vectorClock.ToDictionary() }
+                    };
+                }
+
+                var res = request.A * request.B;
+                return new CalculationResponse
+                {
+                    Result = res,
+                    IsSuccess = true,
+                    VectorClock = { _vectorClock.ToDictionary() }
+                };
+            });
+        }
+    }
+}

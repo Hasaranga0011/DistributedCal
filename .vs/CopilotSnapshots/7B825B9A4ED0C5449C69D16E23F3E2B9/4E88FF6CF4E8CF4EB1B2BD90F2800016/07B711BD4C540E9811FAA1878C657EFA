@@ -1,0 +1,213 @@
+﻿# Distributed Calculator with gRPC, Vector Clocks, 2PC & Gossip Protocol
+
+A comprehensive distributed calculator system demonstrating core distributed systems concepts including causality tracking, atomic transactions, and eventual consistency.
+
+## ✨ Features
+
+### Phase 1 - Core Features ✅
+- **gRPC Communication**: Efficient client-server communication
+- **Vector Clocks**: Causality tracking between distributed components
+- **Multiple Server Instances**: Three independent servers (S1, S2, S3) on ports 5101-5103
+- **Connection Limiting**: One client per server at a time
+- **Error Simulation**: 10% random failures for fault tolerance testing
+- **Rollback & Retry**: Automatic state recovery on failures
+- **Operations**: Square, Cube, SlowMultiply
+
+### Phase 2 - Advanced Distributed Systems 🆕
+- **Two-Phase Commit (2PC)**: Atomic distributed transactions with Prepare → Commit/Abort
+- **Gossip Protocol**: Peer-to-peer clock synchronization for eventual consistency
+- **Transaction Management**: Coordinated multi-server operations
+- **Background Sync**: Servers exchange clocks every 10 seconds
+
+## 🏗️ Project Structure
+
+```
+/
+├── CalculatorServer/
+│   ├── Protos/
+│   │   └── calculator.proto          # gRPC definitions (includes 2PC & Gossip)
+│   ├── Services/
+│   │   ├── CalculatorService.cs      # Main service implementation
+│   │   ├── ConnectionLimiter.cs      # Single client enforcement
+│   │   ├── TransactionManager.cs     # 2PC transaction management
+│   │   └── GossipService.cs          # Gossip protocol logic
+│   └── Program.cs
+├── CalculatorClient/
+│   ├── Program.cs                    # Client with 2PC support
+│   └── TwoPhaseCommitClient.cs       # 2PC coordinator
+├── Shared/
+│   └── VectorClock.cs                # Vector clock implementation
+├── README.md                         # This file
+└── PHASE2_IMPLEMENTATION.md          # Phase 2 detailed guide
+```
+
+## 🚀 Quick Start
+
+### 1. Start Servers
+```bash
+dotnet run --project CalculatorServer/CalculatorServer.csproj
+```
+
+Output:
+```
+Starting three Calculator servers on ports 5101, 5102, and 5103...
+Features: Two-Phase Commit & Gossip Protocol enabled
+Server S1 started on port 5101
+[Gossip] Started gossiping for node S1
+```
+
+### 2. Start Client
+```bash
+dotnet run --project CalculatorClient/CalculatorClient.csproj
+```
+
+### 3. Choose Mode
+
+**Mode 1: Regular Operations**
+```
+Select mode:
+1. Regular Operations
+2. Two-Phase Commit Demo
+Choice: 1
+
+[Client 1] Number: 5
+[Client 1] Operation: square
+[Client 1] OK -> result=25
+```
+
+**Mode 2: Two-Phase Commit**
+```
+Choice: 2
+
+=== Two-Phase Commit Demo ===
+Number: 5
+Operation: square
+
+[2PC] Phase 1: PREPARE ✓
+[2PC] Phase 2: COMMIT ✓
+✓ Final Result: 25
+```
+
+## 📖 Usage Examples
+
+### Example 1: Successful Transaction
+```
+Port: 5101
+Mode: 2
+Number: 7
+Operation: square
+Result: 49 ✓
+```
+
+### Example 2: Failed Transaction (Negative Number)
+```
+Number: -5
+Operation: square
+Result: ABORT (negative numbers fail)
+```
+
+### Example 3: Observe Gossip
+Watch server console for automatic synchronization:
+```
+[Gossip] S1 gossiping to S2...
+[Gossip] S2 received gossip from S1
+[Gossip] My clock after merge: S1:5, S2:2, C5101:3
+```
+
+## 🔬 Testing Scenarios
+
+| Scenario | Input | Expected |
+|----------|-------|----------|
+| Normal 2PC | 5 → square | Result=25, Committed |
+| Failed 2PC | -5 → square | Aborted (negative) |
+| Random Fail | 10 → square | 10% abort chance |
+| Gossip Sync | Wait 30s | Clocks converge |
+| Multi-Client | 2 clients → same server | 2nd rejected |
+
+## 🎯 Key Concepts Demonstrated
+
+### Two-Phase Commit
+- **Phase 1 (Prepare)**: Validate if operation can succeed
+- **Phase 2 (Commit/Abort)**: Execute or rollback
+- **Use Case**: Bank transactions, distributed databases
+- **Guarantee**: All-or-nothing atomicity
+
+### Gossip Protocol
+- **Mechanism**: Periodic peer-to-peer clock exchange
+- **Frequency**: Every 10 seconds
+- **Use Case**: Distributed caches, service discovery
+- **Guarantee**: Eventual consistency
+
+### Vector Clocks
+- **Purpose**: Track causality in distributed events
+- **Operations**: Tick, Merge, Rollback
+- **Benefit**: Understand event ordering
+
+## 📚 Documentation
+
+- **README.md** (this file): Project overview
+- **PHASE2_IMPLEMENTATION.md**: Detailed Phase 2 guide with examples
+
+## 🛠️ Technologies
+
+- .NET 9
+- gRPC (Grpc.AspNetCore 2.71.0)
+- Protocol Buffers
+- C# 13.0
+
+## 🎓 Learning Outcomes
+
+After completing this project, you understand:
+- ✅ Distributed transaction coordination (2PC)
+- ✅ Eventual consistency (Gossip)
+- ✅ Causality tracking (Vector Clocks)
+- ✅ Fault tolerance (Rollback & Retry)
+- ✅ gRPC service design
+- ✅ Concurrent client handling
+
+## 🔧 Configuration
+
+### Adjust Gossip Interval
+In `GossipService.cs`:
+```csharp
+TimeSpan.FromSeconds(10)  // Change to desired interval
+```
+
+### Adjust Failure Rate
+In `CalculatorService.cs`:
+```csharp
+return _rnd.Next(10) == 0;  // 10% = change to Next(X)
+```
+
+## 🐛 Troubleshooting
+
+**Issue: Proto not compiling**
+```bash
+dotnet clean
+dotnet restore
+dotnet build
+```
+
+**Issue: Server busy**
+Each server allows one client. Use different ports (5101/5102/5103).
+
+**Issue: Gossip not showing**
+Wait 10+ seconds. Check server console for `[Gossip]` messages.
+
+## 🌟 Future Enhancements
+
+- [ ] Leader Election (Raft)
+- [ ] CAP Theorem demonstration
+- [ ] Lamport Clocks
+- [ ] Web dashboard visualization
+- [ ] Network partition simulation
+
+## 📄 License
+
+Educational project for distributed systems learning.
+
+---
+
+**Built with ❤️ for learning distributed systems concepts**
+
+🎉 **Phase 1 & 2 Complete!**

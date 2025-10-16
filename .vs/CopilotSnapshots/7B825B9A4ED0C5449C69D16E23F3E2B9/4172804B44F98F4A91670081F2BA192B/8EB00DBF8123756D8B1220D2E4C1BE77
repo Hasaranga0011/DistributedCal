@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Shared
+{
+    public class MatrixClock
+    {
+        private readonly Dictionary<string, Dictionary<string, int>> _matrix;
+        public MatrixClock(IEnumerable<string> nodeIds)
+        {
+            _matrix = nodeIds.ToDictionary(
+                id => id,
+                id => nodeIds.ToDictionary(jid => jid, jid => 0)
+            );
+        }
+        public void Tick(string nodeId)
+        {
+            _matrix[nodeId][nodeId]++;
+        }
+        public void Merge(string nodeId, Dictionary<string, Dictionary<string, int>> other)
+        {
+            foreach (var i in _matrix.Keys)
+                foreach (var j in _matrix[i].Keys)
+                    _matrix[i][j] = Math.Max(_matrix[i][j], other[i][j]);
+        }
+        public Dictionary<string, Dictionary<string, int>> ToDictionary() => _matrix;
+        public override string ToString()
+        {
+            return string.Join(" | ", _matrix.Select(row => $"{row.Key}: [{string.Join(", ", row.Value.Select(kv => kv.Value))}]"));
+        }
+    }
+}

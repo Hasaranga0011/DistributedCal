@@ -1,0 +1,97 @@
+﻿using Grpc.Net.Client;
+using Shared;
+using DistCalc.Protos;
+using System.Threading.Tasks;
+using System.Threading;
+
+// --- KEY CHANGE 1: Client ID is now a constant ---
+const int clientId = 1;
+
+// Get server port from user
+Console.WriteLine("Select server port (e.g., 5101, 5102, 5103): ");
+var port = Console.ReadLine();
+if (string.IsNullOrWhiteSpace(port)) port = "5101";
+
+// Set up gRPC channel and client
+var channel = GrpcChannel.ForAddress($"http://localhost:{port}");
+var client = new Calculator.CalculatorClient(channel);
+
+// --- KEY CHANGE 2: Removed the prompt for the number of parallel clients ---
+
+// The main client loop, no longer inside a separate method
+var localVC = new VectorClock($"C{port}_T{clientId}");
+while (true)
+{
+    Console.Write($"[Client {clientId}] Number (or blank to exit): ");
+    var text = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(text)) break;
+    if (!double.TryParse(text, out double num)) continue;
+
+    Console.Write($"[Client {clientId}] Operation (square/cube/multiply): ");
+    var op = Console.ReadLine()?.Trim().ToLower() ?? "square";
+    if (op != "square" && op != "cube" && op != "multiply") op = "square";
+
+    double secondNum = 0;
+    if (op == "multiply")
+    {
+        Console.Write($"[Client {clientId}] Second number: ");
+        var bText = Console.ReadLine();
+        if (!double.TryParse(bText, out secondNum)) continue;
+    }
+
+    localVC.Tick();
+    var before = localVC.Clone();
+
+    // Perform initial operation
+    CalculationResponse resp = await PerformOperation(op, num, secondNum, localVC, client);
+
+    Console.WriteLine($"[Client {clientId}] Client clock before: {before}");
+    Console.WriteLine($"[Client {clientId}] Server clock returned: {string.Join(", ", resp.VectorClock.Select(kv => $"[{kv.Key}, {kv.Value}]"))}");
+
+    if (resp.IsSuccess)
+    {
+        localVC.Merge(resp.VectorClock);
+        Console.WriteLine($"[Client {clientId}] OK -> result={resp.Result}, client clock={localVC}");
+    }
+    else
+    {
+        localVC.Rollback(before);
+        Console.WriteLine($"[Client {clientId}] Server failed: {resp.ErrorMessage}. Client rolled back to {localVC}");
+
+        // Retry logic
+        Console.WriteLine($"[Client {clientId}] Retrying...");
+        await Task.Delay(1000); // Brief delay before retry
+
+        localVC.Tick(); // Tick again for retry attempt
+        resp = await PerformOperation(op, num, secondNum, localVC, client);
+
+        if (resp.IsSuccess)
+        {
+            localVC.Merge(resp.VectorClock);
+            Console.WriteLine($"[Client {clientId}] OK after retry -> result={resp.Result}, client clock={localVC}");
+        }
+        else
+        {
+            Console.WriteLine($"[Client {clientId}] Retry failed: {resp.ErrorMessage}");
+        }
+    }
+    Console.WriteLine($"[Client {clientId}] Client clock after: {localVC}");
+    Console.WriteLine("---");
+}
+
+// This helper function remains the same as it's still needed
+async Task<CalculationResponse> PerformOperation(string op, double num, double secondNum, VectorClock vc, Calculator.CalculatorClient client)
+{
+    if (op == "multiply")
+    {
+        var req = new MultiplyRequest { A = num, B = secondNum };
+        foreach (var kv in vc.ToDictionary()) req.VectorClock.Add(kv.Key, kv.Value);
+        return await client.SlowMultiplyAsync(req);
+    }
+    else
+    {
+        var req = new CalculationRequest { Number = num };
+        foreach (var kv in vc.ToDictionary()) req.VectorClock.Add(kv.Key, kv.Value);
+        return op == "cube" ? await client.CubeAsync(req) : await client.SquareAsync(req);
+    }
+}

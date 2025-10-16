@@ -1,0 +1,51 @@
+﻿using Grpc.Net.Client;
+using Shared;
+using DistCalc.Protos;
+
+Console.WriteLine("Select server port (e.g., 5101, 5102): ");
+var port = Console.ReadLine();
+if (string.IsNullOrWhiteSpace(port)) port = "5101";
+var channel = GrpcChannel.ForAddress($"http://localhost:{port}");
+var client = new Calculator.CalculatorClient(channel);
+
+var clientVC = new VectorClock($"C{port}");
+
+while (true)
+{
+    Console.Write("Number: ");
+    var text = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(text)) break;
+    var num = double.Parse(text);
+
+    Console.Write("Operation (square/cube): ");
+    var op = Console.ReadLine()?.Trim().ToLower();
+    if (op != "square" && op != "cube") op = "square";
+
+    clientVC.Tick();
+    var before = clientVC.Clone();
+
+    var req = new CalculationRequest { Number = num };
+    foreach (var kv in clientVC.ToDictionary()) req.VectorClock.Add(kv.Key, kv.Value);
+
+    CalculationResponse resp;
+    if (op == "cube")
+        resp = await client.CubeAsync(req);
+    else
+        resp = await client.SquareAsync(req);
+
+    Console.WriteLine($"Client clock before: {before}");
+    Console.WriteLine($"Server clock returned: {string.Join(", ", resp.VectorClock)}");
+
+    if (resp.IsSuccess)
+    {
+        clientVC.Merge(resp.VectorClock);
+        Console.WriteLine($"OK -> result={resp.Result}, client clock={clientVC}");
+    }
+    else
+    {
+        clientVC.Rollback(before);
+        Console.WriteLine($"Server failed: {resp.ErrorMessage}. Client rolled back to {clientVC}");
+    }
+    Console.WriteLine($"Client clock after: {clientVC}");
+    Console.WriteLine("---");
+}

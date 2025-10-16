@@ -1,0 +1,219 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\6 Semester\\PDC\\9.2\\9\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|e:\\6 semester\\pdc\\9.2\\9\\calculatorserver\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|solutionrelative:calculatorserver\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|e:\\6 semester\\pdc\\9.2\\9\\calculatorserver\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|solutionrelative:calculatorserver\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41D8584C-A04C-477E-BBCE-19B115194C83}|CalculatorClient\\CalculatorClient.csproj|e:\\6 semester\\pdc\\9.2\\9\\calculatorclient\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41D8584C-A04C-477E-BBCE-19B115194C83}|CalculatorClient\\CalculatorClient.csproj|solutionrelative:calculatorclient\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|e:\\6 semester\\pdc\\9.2\\9\\calculatorserver\\services\\calculatorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|solutionrelative:calculatorserver\\services\\calculatorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|e:\\6 semester\\pdc\\9.2\\9\\calculatorserver\\protos\\calculator.proto||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|solutionrelative:calculatorserver\\protos\\calculator.proto||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|e:\\6 semester\\pdc\\9.2\\9\\calculatorserver\\services\\connectionlimiter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|solutionrelative:calculatorserver\\services\\connectionlimiter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|e:\\6 semester\\pdc\\9.2\\9\\calculatorserver\\services\\gossipservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|solutionrelative:calculatorserver\\services\\gossipservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|e:\\6 semester\\pdc\\9.2\\9\\calculatorserver\\services\\transactionmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12D72357-4E6F-4F6A-A0B5-BE86B85BCDFF}|CalculatorServer\\CalculatorServer.csproj|solutionrelative:calculatorserver\\services\\transactionmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3030A1E1-0583-46BE-A2DC-A5288010E36E}|Shared\\Shared.csproj|e:\\6 semester\\pdc\\9.2\\9\\shared\\vectorclock.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3030A1E1-0583-46BE-A2DC-A5288010E36E}|Shared\\Shared.csproj|solutionrelative:shared\\vectorclock.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41D8584C-A04C-477E-BBCE-19B115194C83}|CalculatorClient\\CalculatorClient.csproj|e:\\6 semester\\pdc\\9.2\\9\\calculatorclient\\twophasecommitclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41D8584C-A04C-477E-BBCE-19B115194C83}|CalculatorClient\\CalculatorClient.csproj|solutionrelative:calculatorclient\\twophasecommitclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41D8584C-A04C-477E-BBCE-19B115194C83}|CalculatorClient\\CalculatorClient.csproj|e:\\6 semester\\pdc\\9.2\\9\\calculatorclient\\leastconnectionsloadbalancer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41D8584C-A04C-477E-BBCE-19B115194C83}|CalculatorClient\\CalculatorClient.csproj|solutionrelative:calculatorclient\\leastconnectionsloadbalancer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{74946827-37a0-11d2-a273-00c04f8ef4ff}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "CalculatorServer\\Properties\\launchSettings.json",
+              "ToolTip": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Properties\\launchSettings.json",
+              "RelativeToolTip": "CalculatorServer\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-10-16T06:26:20.923Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Program.cs",
+              "RelativeDocumentMoniker": "CalculatorServer\\Program.cs",
+              "ToolTip": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Program.cs",
+              "RelativeToolTip": "CalculatorServer\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T04:29:50.514Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CalculatorService.cs",
+              "DocumentMoniker": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Services\\CalculatorService.cs",
+              "RelativeDocumentMoniker": "CalculatorServer\\Services\\CalculatorService.cs",
+              "ToolTip": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Services\\CalculatorService.cs",
+              "RelativeToolTip": "CalculatorServer\\Services\\CalculatorService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T06:25:40.429Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "calculator.proto",
+              "DocumentMoniker": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Protos\\calculator.proto",
+              "RelativeDocumentMoniker": "CalculatorServer\\Protos\\calculator.proto",
+              "ToolTip": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Protos\\calculator.proto",
+              "RelativeToolTip": "CalculatorServer\\Protos\\calculator.proto",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003853|",
+              "WhenOpened": "2025-10-16T04:30:35.729Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorClient\\Program.cs",
+              "RelativeDocumentMoniker": "CalculatorClient\\Program.cs",
+              "ToolTip": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorClient\\Program.cs",
+              "RelativeToolTip": "CalculatorClient\\Program.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAB0AAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T04:23:05.091Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ConnectionLimiter.cs",
+              "DocumentMoniker": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Services\\ConnectionLimiter.cs",
+              "RelativeDocumentMoniker": "CalculatorServer\\Services\\ConnectionLimiter.cs",
+              "ToolTip": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Services\\ConnectionLimiter.cs",
+              "RelativeToolTip": "CalculatorServer\\Services\\ConnectionLimiter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T04:30:29.202Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "GossipService.cs",
+              "DocumentMoniker": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Services\\GossipService.cs",
+              "RelativeDocumentMoniker": "CalculatorServer\\Services\\GossipService.cs",
+              "ToolTip": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Services\\GossipService.cs",
+              "RelativeToolTip": "CalculatorServer\\Services\\GossipService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T04:30:27.616Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "TransactionManager.cs",
+              "DocumentMoniker": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Services\\TransactionManager.cs",
+              "RelativeDocumentMoniker": "CalculatorServer\\Services\\TransactionManager.cs",
+              "ToolTip": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\Services\\TransactionManager.cs",
+              "RelativeToolTip": "CalculatorServer\\Services\\TransactionManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T04:30:25.036Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "VectorClock.cs",
+              "DocumentMoniker": "E:\\6 Semester\\PDC\\9.2\\9\\Shared\\VectorClock.cs",
+              "RelativeDocumentMoniker": "Shared\\VectorClock.cs",
+              "ToolTip": "E:\\6 Semester\\PDC\\9.2\\9\\Shared\\VectorClock.cs",
+              "RelativeToolTip": "Shared\\VectorClock.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T04:30:15.45Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "TwoPhaseCommitClient.cs",
+              "DocumentMoniker": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorClient\\TwoPhaseCommitClient.cs",
+              "RelativeDocumentMoniker": "CalculatorClient\\TwoPhaseCommitClient.cs",
+              "ToolTip": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorClient\\TwoPhaseCommitClient.cs",
+              "RelativeToolTip": "CalculatorClient\\TwoPhaseCommitClient.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T04:23:16.096Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "LeastConnectionsLoadBalancer.cs",
+              "DocumentMoniker": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorClient\\LeastConnectionsLoadBalancer.cs",
+              "RelativeDocumentMoniker": "CalculatorClient\\LeastConnectionsLoadBalancer.cs",
+              "ToolTip": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorClient\\LeastConnectionsLoadBalancer.cs",
+              "RelativeToolTip": "CalculatorClient\\LeastConnectionsLoadBalancer.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T04:22:53.637Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

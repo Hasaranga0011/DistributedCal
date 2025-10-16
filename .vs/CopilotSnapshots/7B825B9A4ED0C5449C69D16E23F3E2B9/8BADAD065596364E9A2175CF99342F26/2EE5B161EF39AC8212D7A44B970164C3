@@ -1,0 +1,45 @@
+﻿using CalculatorServer.Services;
+using Shared;
+
+// Create three servers on different ports
+var tasks = new List<Task>();
+
+// Server 1 on port 5101
+tasks.Add(CreateServer("5101", "S1"));
+
+// Server 2 on port 5102  
+tasks.Add(CreateServer("5102", "S2"));
+
+// Server 3 on port 5103
+tasks.Add(CreateServer("5103", "S3"));
+
+Console.WriteLine("Starting three Calculator servers on ports 5101, 5102, and 5103...");
+await Task.WhenAll(tasks);
+
+static Task CreateServer(string port, string nodeId)
+{
+    return Task.Run(async () =>
+    {
+        var builder = WebApplication.CreateBuilder();
+        
+        // Configure URLs for this server instance
+        builder.WebHost.UseUrls($"http://localhost:{port}");
+        
+        // Register shared VectorClock with unique node ID
+        builder.Services.AddSingleton(new VectorClock(nodeId));
+        
+        // Add single client connection limiter
+        builder.Services.AddSingleton<ConnectionLimiter>();
+        
+        // Add gRPC
+        builder.Services.AddGrpc();
+        
+        var app = builder.Build();
+        
+        app.MapGrpcService<CalculatorService>();
+        app.MapGet("/", () => $"Calculator gRPC Server {nodeId} running on port {port}");
+        
+        Console.WriteLine($"Server {nodeId} started on port {port}");
+        await app.RunAsync();
+    });
+}

@@ -1,0 +1,69 @@
+﻿using System.Collections.Concurrent;
+
+namespace CalculatorServer.Services
+{
+    public class ConnectionLimiter
+    {
+        private readonly ConcurrentDictionary<string, DateTime> _activeConnections = new();
+        private readonly object _lock = new();
+        private readonly TimeSpan _connectionTimeout = TimeSpan.FromMinutes(5); // Connection expires after 5 minutes of inactivity
+
+        public bool TryAcquireConnection(string clientId)
+        {
+            lock (_lock)
+            {
+                // Clean up expired connections
+                CleanupExpiredConnections();
+
+                // Check if we already have an active connection
+                if (_activeConnections.IsEmpty)
+                {
+                    _activeConnections.TryAdd(clientId, DateTime.UtcNow);
+                    return true;
+                }
+
+                // Check if the same client is reconnecting
+                if (_activeConnections.ContainsKey(clientId))
+                {
+                    _activeConnections[clientId] = DateTime.UtcNow; // Update last activity
+                    return true;
+                }
+
+                return false; // Another client is already connected
+            }
+        }
+
+        public void ReleaseConnection(string clientId)
+        {
+            _activeConnections.TryRemove(clientId, out _);
+        }
+
+        public void UpdateActivity(string clientId)
+        {
+            if (_activeConnections.ContainsKey(clientId))
+            {
+                _activeConnections[clientId] = DateTime.UtcNow;
+            }
+        }
+
+        private void CleanupExpiredConnections()
+        {
+            var now = DateTime.UtcNow;
+            var expiredClients = _activeConnections
+                .Where(kvp => now - kvp.Value > _connectionTimeout)
+                .Select(kvp => kvp.Key)
+                .ToList();
+
+            foreach (var clientId in expiredClients)
+            {
+                _activeConnections.TryRemove(clientId, out _);
+            }
+        }
+
+        public string GetActiveClient()
+        {
+            CleanupExpiredConnections();
+            return _activeConnections.Keys.FirstOrDefault() ?? "None";
+        }
+    }
+}

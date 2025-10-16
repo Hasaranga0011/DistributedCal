@@ -1,0 +1,83 @@
+﻿# Distributed Calculator with gRPC and Vector Clocks
+
+This project is a distributed calculator system built with .NET and gRPC. It demonstrates key concepts in distributed systems, including causality tracking with vector clocks, error simulation, and fault tolerance through rollbacks and retries.
+
+## Features
+
+- **gRPC Communication**: Client-server communication is handled efficiently using gRPC.
+- **Vector Clocks**: Tracks the causality of events between clients and the server to maintain a partial ordering of operations.
+- **Error Simulation**: The server randomly simulates failures (25% chance) to test the system's fault tolerance.
+- **Rollback & Retry**: Upon server failure, the client automatically rolls back its state (vector clock) to a point before the failed operation and retries the request.
+- **Concurrent Clients**: Supports running multiple clients in parallel to observe how vector clocks evolve in a concurrent environment.
+- **Multiple Operations**: Implements `Square`, `Cube`, and a `SlowMultiply` operation with a fixed 5-second delay.
+
+## Project Structure
+
+```
+/
+??? CalculatorServer/   # ASP.NET Core gRPC Server Project
+?   ??? Protos/
+?   ?   ??? calculator.proto  # gRPC service definition
+?   ??? Services/
+?       ??? CalculatorService.cs # Server-side implementation
+??? CalculatorClient/   # .NET Console Client Project
+?   ??? Program.cs
+??? Shared/             # Shared class library
+    ??? VectorClock.cs      # Vector clock implementation
+```
+
+## How to Run
+
+### Prerequisites
+
+- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) or later.
+
+### 1. Start the Server
+
+You can run one or more server instances on different ports.
+
+Open a terminal and run the following command to start a server on port `5101`:
+```sh
+dotnet run --project CalculatorServer/CalculatorServer.csproj --urls=http://localhost:5101
+```
+
+To start a second server on port `5102`, open a new terminal and run:
+```sh
+dotnet run --project CalculatorServer/CalculatorServer.csproj --urls=http://localhost:5102
+```
+
+### 2. Start the Client
+
+Open a new terminal to run the client application.
+
+```sh
+dotnet run --project CalculatorClient/CalculatorClient.csproj
+```
+
+The client will prompt you for the following:
+1.  **Server Port**: Enter the port of the server you want to connect to (e.g., `5101`).
+2.  **Number of Parallel Clients**: Enter `1` for a single client or more to simulate concurrency.
+3.  **Number**: The number to perform the operation on.
+4.  **Operation**: `square`, `cube`, or `multiply`.
+
+### Example Session
+
+```
+Select server port (e.g., 5101, 5102):
+5101
+Parallel clients? Enter number of clients (1 for single):
+1
+[Client 1] Number (or blank to exit): 5
+[Client 1] Operation (square/cube/multiply): square
+[Client 1] Client clock before: C5101_T1:1
+[Client 1] Server clock returned: S1:1, C5101_T1:1
+[Client 1] OK -> result=25, client clock=S1:1, C5101_T1:1
+[Client 1] Client clock after: S1:1, C5101_T1:1
+---
+```
+
+## Key Concepts Implemented
+
+- **Vector Clocks**: The `Shared/VectorClock.cs` class provides the core logic for tracking event causality. Both the client and server maintain and merge clocks to understand the order of operations.
+- **Rollback on Failure**: If the server simulates a failure, it rolls back its own clock to its state before the operation began. The client, upon receiving a failure response, also rolls back its clock to a "before" snapshot.
+- **Retry Logic**: The client demonstrates a simple retry mechanism. After a failure and rollback, it immediately attempts the same operation again with the restored clock state.

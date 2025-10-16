@@ -20,8 +20,80 @@ message CalculationResponse {
   map<string, int32> vector_clock = 4;
 }
 
+// Two-Phase Commit Messages
+message TransactionRequest {
+  string transaction_id = 1;
+  string operation_type = 2; // "square", "cube", "multiply"
+  double number = 3;
+  double second_number = 4; // for multiply
+  map<string, int32> vector_clock = 5;
+}
+
+message PrepareResponse {
+  string transaction_id = 1;
+  bool can_commit = 2;
+  string error_message = 3;
+  map<string, int32> vector_clock = 4;
+}
+
+message CommitRequest {
+  string transaction_id = 1;
+}
+
+message CommitResponse {
+  string transaction_id = 1;
+  bool committed = 2;
+  double result = 3;
+  map<string, int32> vector_clock = 4;
+}
+
+message AbortRequest {
+  string transaction_id = 1;
+}
+
+message AbortResponse {
+  string transaction_id = 1;
+  bool aborted = 2;
+}
+
+// Gossip Protocol Messages
+message GossipRequest {
+  string server_id = 1;
+  map<string, int32> vector_clock = 2;
+}
+
+message GossipResponse {
+  string server_id = 1;
+  map<string, int32> vector_clock = 2;
+  bool updated = 3;
+}
+
+// Load Balancing Messages
+message HealthCheckRequest {
+  string client_id = 1;
+}
+
+message HealthCheckResponse {
+  string server_id = 1;
+  bool is_healthy = 2;
+  int32 active_connections = 3;
+  int32 total_requests = 4;
+  double average_response_time = 5;
+}
+
 service Calculator {
   rpc Square       (CalculationRequest) returns (CalculationResponse);
   rpc Cube         (CalculationRequest) returns (CalculationResponse);
   rpc SlowMultiply (MultiplyRequest)    returns (CalculationResponse);
+  
+  // Two-Phase Commit RPCs
+  rpc Prepare (TransactionRequest) returns (PrepareResponse);
+  rpc Commit  (CommitRequest) returns (CommitResponse);
+  rpc Abort   (AbortRequest) returns (AbortResponse);
+  
+  // Gossip Protocol RPC
+  rpc GossipSync (GossipRequest) returns (GossipResponse);
+  
+  // Load Balancing RPC
+  rpc HealthCheck (HealthCheckRequest) returns (HealthCheckResponse);
 }

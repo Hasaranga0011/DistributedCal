@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "Hb/2T6d+O0o=",
+  "dgSpecHash": "6pQ0OVOIFTI=",
   "success": true,
-  "projectFilePath": "E:\\6 Semester\\PDC\\9\\CalculatorServer\\CalculatorServer.csproj",
+  "projectFilePath": "E:\\6 Semester\\PDC\\9.2\\9\\CalculatorServer\\CalculatorServer.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\ASUS\\.nuget\\packages\\google.protobuf\\3.30.2\\google.protobuf.3.30.2.nupkg.sha512",
     "C:\\Users\\ASUS\\.nuget\\packages\\grpc.aspnetcore\\2.71.0\\grpc.aspnetcore.2.71.0.nupkg.sha512",

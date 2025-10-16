@@ -1,0 +1,234 @@
+﻿# Distributed Calculator with gRPC, Vector Clocks, 2PC & Gossip Protocol
+
+A comprehensive distributed calculator system demonstrating core distributed systems concepts including causality tracking, atomic transactions, eventual consistency, load balancing, and **detailed vector clock visualization**.
+
+## ✨ Features
+
+### Phase 1 - Core Features ✅
+- **gRPC Communication**: Efficient client-server communication
+- **Vector Clocks**: Causality tracking between distributed components
+- **Multiple Server Instances**: Three independent servers (S1, S2, S3) on ports 5101-5103
+- **Connection Limiting**: One client per server at a time
+- **Error Simulation**: 10% random failures for fault tolerance testing
+- **Rollback & Retry**: Automatic state recovery on failures
+- **Operations**: Square, Cube, SlowMultiply
+
+### Phase 2 - Advanced Distributed Systems ✅
+- **Two-Phase Commit (2PC)**: Atomic distributed transactions with Prepare → Commit/Abort
+- **Gossip Protocol**: Peer-to-peer clock synchronization for eventual consistency
+- **Transaction Management**: Coordinated multi-server operations
+- **Background Sync**: Servers exchange clocks every 10 seconds
+- **Least Connections Load Balancing**: Automatic server selection based on load
+
+### Phase 2+ - Visualization & Analysis 🆕
+- **Vector Clock Table Format Demo**: Detailed step-by-step visualization of clock evolution
+- **Theoretical Concepts Display**: Shows TICK, MERGE, SEND, ROLLBACK operations
+- **Before/After State Tracking**: Complete clock state at each step
+- **Perfect for Learning**: Matches theoretical distributed systems tables
+
+## 🏗️ Project Structure
+
+```
+/
+├── CalculatorServer/
+│   ├── Protos/
+│   │   └── calculator.proto          # gRPC definitions (includes 2PC, Gossip, HealthCheck)
+│   ├── Services/
+│   │   ├── CalculatorService.cs      # Main service implementation
+│   │   ├── ConnectionLimiter.cs      # Single client enforcement
+│   │   ├── TransactionManager.cs     # 2PC transaction management
+│   │   ├── GossipService.cs          # Gossip protocol logic
+│   │   └── LoadBalancerMetrics.cs    # Load tracking
+│   └── Program.cs
+├── CalculatorClient/
+│   ├── Program.cs                    # Client with multiple modes
+│   ├── TwoPhaseCommitClient.cs       # 2PC coordinator
+│   ├── LeastConnectionsLoadBalancer.cs # Load balancer
+│   └── VectorClockTableDemo.cs       # Table format demo 🆕
+├── Shared/
+│   └── VectorClock.cs                # Vector clock implementation
+├── README.md                         # This file
+├── PHASE2_IMPLEMENTATION.md          # Phase 2 detailed guide
+├── LOAD_BALANCING_COMPLETE.md        # Load balancing guide
+└── VECTOR_CLOCK_TABLE_GUIDE.md       # Table demo guide 🆕
+```
+
+## 🚀 Quick Start
+
+### 1. Start Servers
+```bash
+dotnet run --project CalculatorServer/CalculatorServer.csproj
+```
+
+Output:
+```
+Starting three Calculator servers on ports 5101, 5102, and 5103...
+Features: Two-Phase Commit, Gossip Protocol & Load Balancing enabled
+Server S1 started on port 5101
+[Gossip] Started gossiping for node S1
+```
+
+### 2. Start Client
+```bash
+dotnet run --project CalculatorClient/CalculatorClient.csproj
+```
+
+### 3. Choose Mode
+
+**Connection Mode:**
+```
+1. Manual (Select server port)
+2. Automatic Load Balancing  ← Intelligent server selection
+```
+
+**Operation Mode:**
+```
+1. Regular Operations         ← Basic calculator
+2. Two-Phase Commit Demo      ← Distributed transactions
+3. Show Server Metrics        ← Load statistics
+4. Vector Clock Table Demo    ← Detailed clock visualization 🆕
+```
+
+## 📖 Operation Modes Explained
+
+### Mode 1: Regular Operations
+Standard calculator operations with vector clock tracking:
+```
+[Client 1] Number: 5
+[Client 1] Operation: square
+[Client 1] OK -> result=25
+```
+
+### Mode 2: Two-Phase Commit Demo
+Atomic distributed transactions:
+```
+[2PC] Phase 1: PREPARE ✓
+[2PC] Phase 2: COMMIT ✓
+✓ Final Result: 25
+```
+
+### Mode 3: Show Server Metrics
+Real-time load statistics:
+```
+S1: Active=1, Requests=15, Healthy=✓
+S2: Active=0, Requests=8, Healthy=✓
+S3: Active=2, Requests=23, Healthy=✓
+```
+
+### Mode 4: Vector Clock Table Demo 🆕
+Detailed clock evolution visualization:
+```
+╔══════════════════════════════════════════════════════════════════════╗
+║ Step | Process | Event              | Before      | After          ║
+╠══════════════════════════════════════════════════════════════════════╣
+║ 1    | Client  | Local event (Tick) | C5101:0     | C5101:1        ║
+║ 2    | Client  | Send square        | C5101:1     | C5101:1 (attached) ║
+║ 3    | Server  | Receive + Process  | [S1:1]      | [S1:2, C5101:1] ║
+║ 4    | Client  | Receive + Merge    | C5101:1     | [S1:2, C5101:1] ║
+╚══════════════════════════════════════════════════════════════════════╝
+✓ Result: 25
+✓ Final Client Clock: [S1:2, C5101:1]
+```
+
+## 🎯 Key Concepts Demonstrated
+
+### Vector Clocks (Mode 4)
+- **TICK**: Increment own counter on local events
+- **MERGE**: Take max() of each component when receiving messages
+- **SEND**: Attach current clock to outgoing messages
+- **ROLLBACK**: Restore previous state on failures
+
+### Two-Phase Commit (Mode 2)
+- **Phase 1 (Prepare)**: Validate if operation can succeed
+- **Phase 2 (Commit/Abort)**: Execute or rollback
+- **Use Case**: Bank transactions, distributed databases
+- **Guarantee**: All-or-nothing atomicity
+
+### Gossip Protocol
+- **Mechanism**: Periodic peer-to-peer clock exchange
+- **Frequency**: Every 10 seconds
+- **Use Case**: Distributed caches, service discovery
+- **Guarantee**: Eventual consistency
+
+### Load Balancing (Mode 2 connection)
+- **Strategy**: Least Connections
+- **Selection**: Route to server with fewest active clients
+- **Health Checks**: Real-time server availability
+- **Failover**: Automatic routing to healthy servers
+
+## 📚 Documentation
+
+- **README.md** (this file): Project overview
+- **PHASE2_IMPLEMENTATION.md**: Detailed 2PC & Gossip guide
+- **LOAD_BALANCING_COMPLETE.md**: Load balancing implementation
+- **VECTOR_CLOCK_TABLE_GUIDE.md**: Table format demo guide 🆕
+
+## 🧪 Testing Scenarios
+
+### Test Vector Clock Evolution (Mode 4)
+```
+Input: 5 → square → 3 → cube
+Output: Complete tables showing clock evolution
+```
+
+### Test Load Balancing (Mode 2 connection)
+```
+Start 3 clients simultaneously
+Each routes to different server automatically
+```
+
+### Test 2PC Transaction (Mode 2)
+```
+Input: 7 → square
+Output: Prepare → Commit → Result=49
+```
+
+### Test Failure Handling
+```
+Input: -5 → square (negative triggers failure)
+Output: Shows rollback in all modes
+```
+
+## 🛠️ Technologies
+
+- .NET 9
+- gRPC (Grpc.AspNetCore 2.71.0)
+- Protocol Buffers
+- C# 13.0
+
+## 🎓 Learning Outcomes
+
+After completing this project, you understand:
+- ✅ Distributed transaction coordination (2PC)
+- ✅ Eventual consistency (Gossip)
+- ✅ Causality tracking (Vector Clocks)
+- ✅ Load balancing algorithms (Least Connections)
+- ✅ Fault tolerance (Rollback & Retry)
+- ✅ gRPC service design
+- ✅ **Vector clock visualization** 🆕
+
+## 🎯 Perfect for Demonstrations
+
+The **Vector Clock Table Demo (Mode 4)** is ideal for:
+- 📊 Assignment presentations
+- 🎓 Understanding distributed systems theory
+- 👨‍🏫 Teaching causality concepts
+- 📝 Matching theoretical tables with implementation
+
+## 🌟 Future Enhancements
+
+- [ ] Leader Election (Raft)
+- [ ] CAP Theorem demonstration
+- [ ] Lamport Clocks
+- [ ] Web dashboard visualization
+- [ ] Network partition simulation
+
+## 📄 License
+
+Educational project for distributed systems learning.
+
+---
+
+**Built with ❤️ for learning distributed systems concepts**
+
+🎉 **All Phases Complete + Vector Clock Visualization!**
